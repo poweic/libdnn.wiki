@@ -54,7 +54,7 @@ Here's the list of activation functions available now:
 
 ### Add a New Layer
 
-You can add **dropout** after activation functions (ex: Sigmoid) to the above model by inserting:
+Take **dropout** for example, you can add it after activation functions (ex: Sigmoid) to the above model by inserting:
 ```xml
 <transform type="Dropout" input-dim="64" output-dim="64" dropout-ratio="0.3"/>
 ```
