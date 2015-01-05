@@ -1,6 +1,10 @@
 Welcome to libdnn Wiki
 =====
 
+### Known Issues
+(under construction...)
+
+### 使用手冊
 I'll try to explain everything I could in both English and Chinese.  
 (我盡量同時用中文和英文解說。)
 
