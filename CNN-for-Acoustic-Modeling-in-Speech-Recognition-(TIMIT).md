@@ -106,7 +106,7 @@ nn-predict $dim "ark:$ark1,$pdf1" $model_mature --silent true --output 2
 
 Example2
 
-```
+```bash
 #!/bin/bash -e
 
 PATH=$PATH:/home/boton/libdnn/bin/
