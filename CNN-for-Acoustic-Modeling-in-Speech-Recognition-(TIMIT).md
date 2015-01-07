@@ -42,6 +42,7 @@ Therefore, in the following script, I use `--input-dim 12x16x16`.
 * `data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2` should be run once.
 It collects mean and variance for each dimension. (3072 = 12 x 16 x 16)
 * I use `--output-dim 2425` since the number of senones in HMM is `2425`.
+* Must use 64-bit version of `paste-feats`. 32-bit version of it will somehow crash when data is too big.
 
 ```bash
 #!/bin/bash -e
