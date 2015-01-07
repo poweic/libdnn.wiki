@@ -36,9 +36,9 @@ Prepare the following files:
 * The input acoustic feature is **3 x 64 x 16** dimension per frame, because I use
   * `add-deltas scp:- ark:-`  (**3 x** ... )
   * `splice-feats --left-context=10 --right-context=5 ark:- ark:-`  (... **x 16**)
-* I split 64-dimensional fbank into 4 separate frequency bands (**3 x 64** => **12 x 16**).  
+* I split 64-dimensional fbank into 4 separate frequency bands (**3 x 64** => **12 x 16**).
 Therefore, in the following script, I use `--input-dim 12x16x16`.
-* `data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2` should be run once.  
+* `data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2` should be run once.
 It collects mean and variance for each dimension. (3072 = 12 x 16 x 16)
 * I use `--output-dim 2425` since the number of senones in HMM is `2425`.
 
