@@ -58,7 +58,7 @@ GetFeats="cat scp/__SET__.fbank.64.scp $small"
 SelectFeats="select-feats $noargs"
 SpliceFeats="splice-feats $noargs $ctx ark:- ark:-"
 AddDeltas="add-deltas $noargs ark:- ark:-"
-Paste="/share/tools/kaldi-trunk/src/featbin/paste-feats"
+Paste="/share/tools/kaldi-trunk/src/featbin/paste-feats $noargs"
 
 band_1="$GetFeats | $SelectFeats  0-15 scp:- ark:- | $SpliceFeats | $AddDeltas"
 band_2="$GetFeats | $SelectFeats 16-31 scp:- ark:- | $SpliceFeats | $AddDeltas"
