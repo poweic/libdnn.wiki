@@ -83,12 +83,12 @@ model_out=$dir/cnn.mature.xml.1
 struct="--struct 30x3x3-30x3x3-30x3x3-2s-2047-2047"
 dim="--input-dim 12x16x16"
 norm=material/timit.12x16x16.norm
-# data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2
+data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2
 
 # ===================
 # ===== nn-init =====
 
-# nn-init $struct $dim --output-dim 2425 -o $model_init
+nn-init $struct $dim --output-dim 2425 -o $model_init
 
 # ====================
 # ===== nn-train =====
@@ -101,6 +101,5 @@ nn-train "ark:$ark1,$pdf1" $model_init "ark:$ark2,$pdf2" $model_out $opts --save
 # ======================
 # ===== nn-predict =====
 
-# model_mature=$dir/$dir/cnn.mature.dropout.xml.3
-# nn-predict $dim "ark:$ark1,$pdf1" $model_mature --silent true --output 2
+nn-predict $dim "ark:$ark1,$pdf1" $model_mature --silent true --output 2
 ```
