@@ -37,40 +37,57 @@ Prepare the following files:
   * `add-deltas scp:- ark:-`  (**3 x** ... )
   * `splice-feats --left-context=10 --right-context=5 ark:- ark:-`  (... **x 16**)
 * I split 64-dimensional fbank into 4 separate frequency bands (**3 x 64** => **12 x 16**).
+But one need to `select-feats` and `splice-feats` first, and then `add-deltas`.
 Therefore, in the following script, I use `--input-dim 12x16x16`.
 * `data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2` should be run once.
 It collects mean and variance for each dimension. (3072 = 12 x 16 x 16)
 * I use `--output-dim 2425` since the number of senones in HMM is `2425`.
 
 ```bash
-dir=exp/timit.cnn
+#!/bin/bash -e
+dir=exp/new-cnn-6
 mkdir -p $dir
 
-# small="| head -n 20"   (Use this to test whether the following codes work)
+# small="| head -n 1"
 ctx="--left-context=10 --right-context=5"
 noargs="--print-args=false"
 
-# MFCC 13*3 = 39, dimension of fbank = 64
-ark1="cat scp/train.fbank.64.scp $small | add-deltas $noargs scp:- ark:- | splice-feats $noargs $ctx ark:- ark:-"
-ark2="cat scp/dev.fbank.64.scp   $small | add-deltas $noargs scp:- ark:- | splice-feats $noargs $ctx ark:- ark:-"
+# dimension of fbank = 64
+GetFeats="cat scp/__SET__.fbank.64.scp $small"
+SelectFeats="select-feats $noargs"
+SpliceFeats="splice-feats $noargs $ctx ark:- ark:-"
+AddDeltas="add-deltas $noargs ark:- ark:-"
+Paste="/share/tools/kaldi-trunk/src/featbin/paste-feats"
 
-pdf1="cat pdf/train.pdf.txt  $small"
-pdf2="cat pdf/dev.pdf.txt    $small"
+band_1="$GetFeats | $SelectFeats  0-15 scp:- ark:- | $SpliceFeats | $AddDeltas"
+band_2="$GetFeats | $SelectFeats 16-31 scp:- ark:- | $SpliceFeats | $AddDeltas"
+band_3="$GetFeats | $SelectFeats 32-47 scp:- ark:- | $SpliceFeats | $AddDeltas"
+band_4="$GetFeats | $SelectFeats 48-63 scp:- ark:- | $SpliceFeats | $AddDeltas"
+
+feats="exec bash -c '$Paste $noargs ark:<($band_1) ark:<($band_2) ark:<($band_3) ark:<($band_4) ark:-'"
+
+pdfs="cat pdf/__SET__.pdf.txt $small"
+
+ark1=${feats//__SET__/train}
+ark2=${feats//__SET__/dev}
+
+pdf1=${pdfs//__SET__/train}
+pdf2=${pdfs//__SET__/dev}
 
 model_init=$dir/cnn.init.xml
 # model_out=$dir/cnn.mature.xml.1
 # model_init=$dir/cnn.mature.xml.1
 model_out=$dir/cnn.mature.xml.1
 
-struct="--struct 40x3x3-40x3x3-40x3x3-2s-2047-2047"
+struct="--struct 30x3x3-30x3x3-30x3x3-2s-2047-2047"
 dim="--input-dim 12x16x16"
 norm=material/timit.12x16x16.norm
-data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2
+# data-statistics --input-dim 3072 "ark:$ark1" $norm --normalize 2
 
 # ===================
 # ===== nn-init =====
 
-nn-init $struct $dim --output-dim 2425 -o $model_init
+# nn-init $struct $dim --output-dim 2425 -o $model_init
 
 # ====================
 # ===== nn-train =====
@@ -83,5 +100,6 @@ nn-train "ark:$ark1,$pdf1" $model_init "ark:$ark2,$pdf2" $model_out $opts --save
 # ======================
 # ===== nn-predict =====
 
-nn-predict $dim "ark:$ark1,$pdf1" $model_out --silent true --output 2
+# model_mature=$dir/$dir/cnn.mature.dropout.xml.3
+# nn-predict $dim "ark:$ark1,$pdf1" $model_mature --silent true --output 2
 ```
