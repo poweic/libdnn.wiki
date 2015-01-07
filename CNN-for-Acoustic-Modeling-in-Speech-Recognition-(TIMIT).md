@@ -46,7 +46,7 @@ It collects mean and variance for each dimension. (3072 = 12 x 16 x 16)
 
 ```bash
 #!/bin/bash -e
-dir=exp/new-cnn-6
+dir=exp/cnn1
 mkdir -p $dir
 
 # small="| head -n 1"
@@ -108,11 +108,7 @@ Example2
 
 ```bash
 #!/bin/bash -e
-
-PATH=$PATH:/home/boton/libdnn/bin/
-
-# dir=/share/Research/2014.1127.timit.libdnn/
-dir=exp/new-cnn-7
+dir=exp/cnn2
 mkdir -p $dir
 
 # small="| head -n 1"
@@ -121,7 +117,6 @@ noargs="--print-args=false"
 
 # dimension of fbank = 64
 GetFeats="cat scp/__SET__.fbank.64.scp $small"
-SelectFeats="select-feats $noargs"
 SpliceFeats="splice-feats $noargs $ctx scp:- ark:-"
 AddDeltas="add-deltas $noargs ark:- ark:-"
 Paste="/share/tools/kaldi-trunk/src/featbin/paste-feats $noargs"
