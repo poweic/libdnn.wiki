@@ -17,7 +17,7 @@ Make sure you can login remotely (ssh) to fix it if GUI crash on startup.
 
 #### Installation
 ##### Install CUDA on Debian/Ubuntu using *.deb
-(under construction...)
+Follow the instruction at the bottom of [NVIDIA official website](https://developer.nvidia.com/cuda-downloads). If the version you're using is supported then there's a download link followed by clear instructions.
 
 ##### Install CUDA on Debian/Ubuntu using *.run
 ``` bash
