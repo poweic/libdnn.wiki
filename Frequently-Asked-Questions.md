@@ -45,4 +45,4 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib32  # For 32-bit user
 Then source it. **Remember to source it** like this: `source ~/.bashrc`  
 
 Check version of `nvcc` using `nvcc --version`.  
-If it says anything other than `nvcc: command not found`, then it's doen. Congrats !!
+If it says anything other than `nvcc: command not found`, then it's done. Congrats !!
